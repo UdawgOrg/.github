@@ -1,7 +1,7 @@
 {
   "name": "udawgorg-dotgithub",
   "description": "UpDawg organization profile (github.com/UdawgOrg) and the default community health files for every UdawgOrg repository.",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
