@@ -98,6 +98,7 @@
     "git:sync:base": "node .devenv/tools/git/sync-base.mjs",
     "git:upstream:set": "node .devenv/tools/git/upstream/set.mjs",
     "git:tag:verify": "node .devenv/tools/git/verify-tag.mjs",
+    "git:push:guard": "node .devenv/tools/git/push-guard.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
     "npm:deps:add": "node .devenv/tools/npm/deps/add.mjs",
@@ -120,6 +121,10 @@
     "gh:pr:checks": "node .devenv/tools/gh/pr/checks.mjs",
     "gh:release:status": "node .devenv/tools/gh/release/status.mjs",
     "gh:run:watch": "node .devenv/tools/gh/run/watch.mjs",
+    "gh:tls:check": "node .devenv/tools/gh/tls/check.mjs",
+    "gh:cli:upgrade": "node .devenv/tools/gh/cli/upgrade.mjs",
+    "gh:project:status": "node .devenv/tools/gh/project/status.mjs",
+    "gh:branch:guard": "node .devenv/tools/gh/branch/guard.mjs",
     "gf:feature:start": "node .devenv/tools/git-flow/feature/start.mjs",
     "gf:feature:publish": "node .devenv/tools/git-flow/feature/publish.mjs",
     "gf:feature:finish": "node .devenv/tools/git-flow/feature/finish.mjs",
@@ -135,7 +140,9 @@
     "gf:release:backmerge": "node .devenv/tools/git-flow/release/backmerge.mjs",
     "gf:support:start": "node .devenv/tools/git-flow/support/start.mjs",
     "gf:support:publish": "node .devenv/tools/git-flow/support/publish.mjs",
-    "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs"
+    "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs",
+    "env:init": "node .devenv/tools/env/init.mjs",
+    "env:check": "node .devenv/tools/env/check.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

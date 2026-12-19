@@ -10,13 +10,10 @@
  * to the gh user, waits for its checks, and merges it with a merge
  * commit. `main` is never deleted. Skips when develop already has
  * every commit on main. `--no-merge` stops after opening the PR.
- * `--admin` merges with admin rights past a required-review rule
- * (merge commit only, for a solo maintainer).
  *
  * HOW TO RUN:
  *   npm run gf:release:backmerge
  *   npm run gf:release:backmerge -- --no-merge
- *   npm run gf:release:backmerge -- --admin
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
@@ -65,7 +62,6 @@ function gh(args, inherit = false) {
 }
 
 const noMerge = forwardedArgs().includes("--no-merge");
-const admin = forwardedArgs().includes("--admin") ? ["--admin"] : [];
 boxBanner("🔁 gf:release:backmerge");
 try {
   run("git fetch origin main develop --tags", { inherit: false });
@@ -96,11 +92,11 @@ try {
     logInfo(`reusing open PR #${number}`);
   } else {
     const body = [
-      "## 📝 Summary",
+      "## Summary",
       "",
       `I merge \`main\` back into \`develop\` after the v${version} release, so develop carries the version, the CHANGELOG entry, and the tag history.`,
       "",
-      "## ✅ Test plan",
+      "## Test plan",
       "",
       "- [ ] `npm run check` on this PR",
     ].join("\n");
@@ -133,7 +129,7 @@ try {
   }
 
   gh(["pr", "checks", number, "--watch", "--interval", "20"], true);
-  gh(["pr", "merge", number, "--merge", ...admin], true);
+  gh(["pr", "merge", number, "--merge"], true);
   run("git fetch origin develop", { inherit: false });
   logOk(`merged PR #${number}: main is back in develop`);
   boxDone("gf:release:backmerge");
